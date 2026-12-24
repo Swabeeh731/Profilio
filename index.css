@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#0d0618;
+  --bg2:#160a2b;
+  --surface:#1d0f38;
+  --surface2:#27134a;
+  --ink:#f4efff;
+  --muted:#c4b5e8;
+  --faint:#9b86c9;
+  --primary:#a855f7;
+  --primary2:#d946ef;
+  --accent:#d946ef;
+  --line:rgba(217,70,239,.3);
+  --glow:.7;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+.font-display{font-family:Georgia,"Times New Roman",serif}
+::selection{background:var(--primary);color:#fff}
+@media (hover:hover) and (pointer:fine){
+  body.custom-cursor, body.custom-cursor a, body.custom-cursor button, body.custom-cursor [data-hover]{cursor:none}
+  body.custom-cursor input, body.custom-cursor textarea{cursor:text}
+}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.animate-floaty{animation:floaty 6s ease-in-out infinite}
+.animate-spin-slow{animation:spinSlow 22s linear infinite}
+.animate-shake{animation:shake .45s ease both}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .animate-floaty,.animate-spin-slow{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+/* Theme-driven surfaces — every colour below follows the admin's picks
+   through the CSS variables set on the app root. */
+.glass{background:linear-gradient(145deg,color-mix(in srgb,var(--primary) 16%,transparent),color-mix(in srgb,var(--primary2) 6%,transparent));border:1px solid var(--line);backdrop-filter:blur(14px)}
+.text-gradient{background:linear-gradient(92deg,var(--ink) 10%,color-mix(in srgb,var(--accent) 55%,var(--ink)) 45%,var(--primary2) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-grad{background:linear-gradient(92deg,var(--primary),var(--primary2));color:#fff;box-shadow:0 12px 32px color-mix(in srgb,var(--primary2) calc(var(--glow) * 55%),transparent)}
+.btn-grad:hover{filter:brightness(1.12)}
+.tint{background:color-mix(in srgb,var(--primary) 12%,transparent)}
+.tint-strong{background:color-mix(in srgb,var(--primary) 24%,transparent)}
+.header-bg{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.glow-shadow{box-shadow:0 0 24px color-mix(in srgb,var(--primary2) calc(var(--glow) * 75%),transparent)}
+.card-shadow{box-shadow:0 35px 65px -25px color-mix(in srgb,var(--primary) calc(35% + var(--glow) * 45%),transparent)}
+.deep-shadow{box-shadow:0 50px 90px -25px color-mix(in srgb,var(--primary) calc(35% + var(--glow) * 50%),transparent)}
+input,textarea{outline:none}
+input:focus,textarea:focus{border-color:var(--primary)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 28%,transparent)}
+input[type="color"]{padding:2px;cursor:pointer}
+input[type="range"]{accent-color:var(--primary2)}
